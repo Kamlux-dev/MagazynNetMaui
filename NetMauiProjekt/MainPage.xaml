@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="NetMauiProjekt.MainPage"
+            >
+
+    <Grid Padding="15" RowSpacing="10" ColumnSpacing="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="170"/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="310"/>
+        </Grid.ColumnDefinitions>
+
+        <Border Grid.Row="0" Grid.ColumnSpan="2" BackgroundColor="#fdca33"
+                Padding="12" StrokeThickness="0" StrokeShape="RoundRectangle 8">
+            <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="14">
+                <Label Text="📦 Magazyn" FontSize="22" FontAttributes="Bold"
+                       TextColor="White" VerticalOptions="Center"/>
+                <Label Grid.Column="1" x:Name="LabelWartosc" Text="Wartość: 0,00 zł"
+                       FontSize="18" TextColor="White" VerticalOptions="Center"/>
+                <Button Grid.Column="2" Text="Nowy produkt" Clicked="ButtonNowyProdukt_Clicked"
+                        BackgroundColor="#595959" TextColor="White" FontAttributes="Bold" VerticalOptions="Center"/>
+            </Grid>
+        </Border>
+
+        <Border Grid.Row="1" Grid.Column="0" Stroke="#595959"
+                StrokeShape="RoundRectangle 8" Padding="8">
+            <Grid RowDefinitions="Auto,*" RowSpacing="6">
+                <Label Text="Stany magazynowe" FontAttributes="Bold" FontSize="16"/>
+                <CollectionView Grid.Row="1" x:Name="ListaProduktow">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <Grid Padding="6" ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8">
+                                <VerticalStackLayout>
+                                    <Label Text="{Binding Opis}" TextColor="{Binding KolorStanu}"
+                                           FontAttributes="Bold"/>
+                                    <Label Text="{Binding Lokalizacja.Symbol}"
+                                           FontSize="12" TextColor="Gray"/>
+                                </VerticalStackLayout>
+                                <Label Grid.Column="1" Text="{Binding Cena, StringFormat='{0:F2} zł'}"
+                                       VerticalOptions="Center" TextColor="Gray"/>
+                                <Button Grid.Column="2" Text="Usuń" Clicked="ButtonUsunProdukt_Clicked"
+                                        FontSize="12" Padding="10,2" VerticalOptions="Center"
+                                        BackgroundColor="#EEEEEE" TextColor="#B00020"/>
+                            </Grid>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+            </Grid>
+        </Border>
+
+        <Border Grid.Row="1" Grid.Column="1" Stroke="#595959"
+                StrokeShape="RoundRectangle 8" Padding="12">
+            <ScrollView>
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="Nowa operacja" FontAttributes="Bold" FontSize="16"/>
+
+                    <Label Text="Typ operacji"/>
+                    <Picker x:Name="PickerTyp"/>
+
+                    <Label Text="Produkt"/>
+                    <Picker x:Name="PickerProdukt"/>
+
+                    <Label Text="Ilość"/>
+                    <Entry x:Name="EntryIlosc" Keyboard="Numeric" Placeholder="0"/>
+
+                    <Button Text="Zatwierdź operację" Clicked="ButtonZatwierdz_Clicked"
+                            BackgroundColor="#fdca33" TextColor="White" Margin="0,8,0,0"/>
+                    <Label x:Name="LabelBlad" TextColor="Red"/>
+                </VerticalStackLayout>
+            </ScrollView>
+        </Border>
+
+        <Border Grid.Row="2" Grid.ColumnSpan="2" BackgroundColor="#FFF3CD"
+                StrokeThickness="0" StrokeShape="RoundRectangle 8" Padding="8">
+            <Label x:Name="LabelAlerty" Text="" TextColor="#856404"/>
+        </Border>
+
+        <Border Grid.Row="3" Grid.ColumnSpan="2" Stroke="#595959"
+                StrokeShape="RoundRectangle 8" Padding="8">
+            <Grid RowDefinitions="Auto,*" RowSpacing="6">
+                <Label Text="Historia operacji" FontAttributes="Bold" FontSize="16"/>
+                <CollectionView Grid.Row="1" x:Name="ListaHistorii">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <Label Text="{Binding Opis}" Padding="4"/>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+            </Grid>
+        </Border>
+    </Grid>
+</ContentPage>

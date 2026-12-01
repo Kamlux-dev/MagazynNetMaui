@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="NetMauiProjekt.DodajProduktPage"
+             Title="Nowy produkt">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="8" MaximumWidthRequest="500">
+
+            <Label HorizontalTextAlignment="Center" Text="Nowy produkt" FontSize="20" FontAttributes="Bold"/>
+            <Label HorizontalTextAlignment="Center" Text="Tworzenie nowego produktu, dodawanie i wydawanie produktu odbywa się na stronie głownej"
+                   FontSize="14" TextColor="Gray"/>
+
+            <Label Text="SKU (symbol)" Margin="0,8,0,0"/>
+            <Entry x:Name="EntrySku" Placeholder="np. P005"/>
+
+            <Label Text="Nazwa"/>
+            <Entry x:Name="EntryNazwa" Placeholder="np. Wkręt 4x40"/>
+
+            <Label Text="Cena (zł)"/>
+            <Entry x:Name="EntryCena" Keyboard="Numeric" Placeholder="0,00"/>
+
+            <Label Text="Jednostka"/>
+            <Picker x:Name="PickerJednostka"/>
+
+            <Label Text="Poziom minimalny (próg alertu)"/>
+            <Entry x:Name="EntryPoziomMin" Keyboard="Numeric" Placeholder="0"/>
+
+            <Label Text="Lokalizacja"/>
+            <Picker x:Name="PickerLokalizacja"/>
+
+            <Label x:Name="LabelBlad" TextColor="Red"/>
+
+            <Button Text="Dodaj produkt" Clicked="ButtonDodaj_Clicked"
+                    BackgroundColor="#fdca33" TextColor="White" Margin="0,8,0,0"/>
+            <Button Text="Anuluj" Clicked="ButtonAnuluj_Clicked"
+                    BackgroundColor="Transparent" TextColor="#fdca33"/>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
